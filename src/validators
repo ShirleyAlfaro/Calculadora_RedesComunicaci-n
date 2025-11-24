@@ -1,0 +1,17 @@
+import ipaddress
+
+def es_ipv4_valida(ip: str) -> bool:
+    """Verifica si la cadena es una IPv4 válida."""
+    try:
+        ipaddress.IPv4Address(ip)
+        return True
+    except ipaddress.AddressValueError:
+        return False
+
+def es_ipv6_valida(ip: str) -> bool:
+    """Verifica si la cadena es una IPv6 válida."""
+    try:
+        ipaddress.IPv6Address(ip)
+        return True
+    except ipaddress.AddressValueError:
+        return False
